@@ -1,0 +1,410 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    color: white;
+    /* Sob lekha shada korar jonno */
+    font-family: Arial, sans-serif;
+}
+
+/* Background chobi set kora */
+.main {
+    height: 100vh;
+    width: 100vw;
+    /* margin-bottom: 10%; */
+    background-image: url('Netflix background img.jpg');
+    background-size:100%;
+    background-position: center;
+    position: relative;
+    display: inline-block;
+    /* display: flex; */
+    /* align-items: center; */
+    /* justify-content: center; */
+}
+
+/* Kalo transparent shadow */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    /* 70% kalo */
+    z-index: 1;
+}
+
+/* Nav o Content ke shadow er upore anar jonno */
+nav,
+.content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Nav Bar Design */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* justify-content: center; */
+    padding: 27px 132px;
+    margin: 0 0 100px 0;
+}
+@media (max-width : 500px) {
+    nav{
+        display:inline;
+    }
+    .logo{
+        margin-top: 50px;
+        align-items: baseline;
+    }
+    .nav-buttons{
+        justify-content: center;
+        margin-top: 20px;
+    }
+    p{
+        margin: 0 20px 0 0;
+    }
+    .email-form{
+        display: unset;
+        /* display: flex;
+        align-items:center;
+        justify-content: center; */
+    }
+    .content{
+        top: 100px;
+    }
+}
+
+
+/* Navigation Bar er button gulor pashapashi position */
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Language (Bhasha) Select Button er Design */
+.language-btn {
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 5px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Uporer Sign In Button er Design */
+.signin-btn {
+    background-color: #e50914;
+    /* Netflix Red */
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Hover korle jate ektu dark hoy */
+.signin-btn:hover {
+    background-color: #c90812;
+}
+
+.logo {
+    width: 150px;
+    align-items: center;
+    /* Logo-ti sothik size e anar jonno */
+}
+
+/* Majhkaner Design (Flexbox babohar kore center kora) */
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 250px);
+    /* Nav bar er height bad diye */
+    text-align: center;
+}
+
+.content h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.content h2 {
+    font-size: 1.5rem;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.content p {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.email-form {
+    /* display: flex; */
+    justify-content: center;
+    gap: 10px;
+}
+
+.email-form input {
+    padding: 15px;
+    width: 350px;
+    margin-bottom: 30px;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Transparent input box */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    font-size: 1rem;
+    border-radius: 4px;
+    align-items: center;
+    margin: 20px;
+}
+
+.email-form button {
+    padding: 15px 30px;
+    background-color: #e50914;
+    /* Netflix Red */
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 20px;
+}
+
+
+.curve-container {
+    width: 100%;
+    height: 100px;
+    position: relative;
+    margin-top: -50px;
+    overflow: hidden;
+    z-index: 5;
+}
+
+
+.curve-shape {
+    box-sizing: border-box;
+    position: absolute;
+    top: 17px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    left: -10%;
+    /* মাঝখানে রাখার জন্য */
+    width: 120%;
+    /* স্ক্রিনের চেয়ে বড় */
+    height: 100%;
+
+    /* আপনার খুঁজে বের করা পারফেক্ট border-radius */
+    border-top-left-radius: 50% 100%;
+    border-top-right-radius: 50% 100%;
+    border-bottom: none;
+
+
+    /* আপনার স্ক্রিনশট থেকে নেওয়া অরিজিনাল radial-gradient গ্লো */
+    background: radial-gradient(50% 500% at 50% -420%, rgba(64, 97, 231, 0.4) 80%, rgba(0, 0, 0, 0.1) 100%), black;
+}
+
+/* নেটফ্লিক্সের সেই ম্যাজিক গ্লোয়িং লাইন (::before দিয়ে) */
+.curve-shape::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    z-index: -1;
+    /* কালো কার্ভের পেছনে পাঠিয়ে দিলাম */
+    margin-top: -4px;
+    /* পেছনে থাকা গ্রোসিয়েটকে ৪ পিক্সেল উপরে তুলে দিলাম যাতে বর্ডারের মতো দেখায় */
+    border-radius: inherit;
+    /* প্যারেন্টের (curve-shape) কার্ভটাই সে কপি করে নিলো */
+
+    /* আপনি ইন্সপেক্ট করে যে কালার কোড পেয়েছেন, হুবহু সেটাই দিলাম */
+    background: linear-gradient(to right, rgba(33, 13, 22, 1) 16%, rgba(184, 40, 105, 1), rgba(229, 9, 20, 1), rgba(184, 40, 105, 1), rgba(33, 13, 22, 1) 84%);
+}
+
+/* Trending Now Text Container */
+.trending-content {
+    background-color: black;
+
+    /* আপনি স্ক্রিনশটে যে গ্যাপ দেখেছেন, আমরা সেটি padding-top হিসেবে দিচ্ছি */
+    padding-top: 25px;
+
+    /* ডানে-বামে এবং নিচের প্যাডিং */
+    padding-left: 50px;
+    padding-right: 50px;
+    padding-bottom: 50px;
+
+    position: relative;
+    z-index: 10;
+}
+
+/* লেখার স্টাইল ঠিক রাখার জন্য */
+.section-title {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Movie Carousel Styles */
+.movie-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.carousel-track-container {
+    overflow-x: auto;
+    /* overflow: hidden; */
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #e50914 #333;
+    flex: 1;
+}
+
+.carousel-track-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.carousel-track-container::-webkit-scrollbar-track {
+    background: #333;
+    border-radius: 4px;
+}
+
+.carousel-track-container::-webkit-scrollbar-thumb {
+    background: #e50914;
+    border-radius: 4px;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 48px;
+    padding: 20px 0;
+}
+
+.movie-card {
+    flex: 0 0 auto;
+    width: 200px;
+    position: relative;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    margin: 0 2% 0 2%;
+}
+
+
+.movie-card:hover {
+    transform: scale(1.05);
+}
+
+.movie-card .rank {
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    font-size: 100px;
+    font-weight: 900;
+    color: rgba(0, 0, 0, 0.8);
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.3),
+        -1px -1px 0px rgba(255, 255, 255, 0.2);
+    z-index: 1;
+    font-family: 'Arial Black', sans-serif;
+    line-height: 0.8;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    display: block;
+}
+
+.movie-card p {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 14px;
+    color: white;
+}
+
+.carousel-btn {
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    width: 40px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.prev {
+    margin-right: 10px;
+}
+
+.next {
+    margin-left: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .movie-card {
+        width: 150px;
+    }
+
+    .movie-card img {
+        height: 220px;
+    }
+
+    .movie-card .rank {
+        font-size: 60px;
+        top: -15px;
+        left: -8px;
+    }
+
+    .trending-content {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .movie-card {
+        width: 120px;
+    }
+
+    .movie-card img {
+        height: 180px;
+    }
+
+    .movie-card .rank {
+        font-size: 50px;
+        top: -10px;
+        left: -5px;
+    }
+}
